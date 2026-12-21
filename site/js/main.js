@@ -358,13 +358,6 @@
     root.hidden = false;
     go(0);
   })();
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("[data-unit]");
-    if (!a) return;
-    window.SELECTED_UNIT = a.getAttribute("data-unit");
-    document.dispatchEvent(new CustomEvent("selectunit", { detail: window.SELECTED_UNIT }));
-  });
-
   /* ---------- init ---------- */
   applyTheme(currentTheme(), false);
   apply(detectLang());

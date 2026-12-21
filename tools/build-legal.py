@@ -10,6 +10,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 data = json.loads((root / "legal/legal.json").read_text(encoding="utf-8"))
 op, sv = data["operator"], data["services"]
+FORM = bool(sv["stripe"] or sv["resend"] or sv["turnstile"])  # own request form (free variant); false = booking only on Booking.com
 months = data["retention_months_requests"]
 missing = []
 
@@ -109,19 +110,19 @@ def datenschutz_de():
 <h2>1. Verantwortlicher</h2>
 {controller_de()}
 <h2>2. Überblick</h2>
-<p>Wir verarbeiten personenbezogene Daten nur, soweit das für den Betrieb dieser Website und die Abwicklung Ihrer Buchung erforderlich ist. Wir setzen <strong>keine Tracking-, Statistik- oder Werbedienste</strong> ein. Deshalb fragt diese Website nicht nach Cookie-Einwilligungen. Die Schriftarten, Fotos und Bewertungs-Auszeichnungen liegen auf unserem eigenen Server; dafür findet keine Verbindung zu Dritten statt.</p>
+<p>Wir verarbeiten personenbezogene Daten nur, soweit das für den Betrieb dieser Website und die Beantwortung Ihrer Anfragen erforderlich ist. Wir setzen <strong>keine Tracking-, Statistik- oder Werbedienste</strong> ein. Deshalb fragt diese Website nicht nach Cookie-Einwilligungen. Die Schriftarten, Fotos und Bewertungs-Auszeichnungen liegen auf unserem eigenen Server; dafür findet keine Verbindung zu Dritten statt.</p>
 <h2>3. Hosting und Server-Protokolle</h2>
 <p>Die Website wird über die Infrastruktur von Cloudflare ausgeliefert (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). Beim Aufruf werden technisch erforderliche Daten kurzzeitig verarbeitet, insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser- und Gerätetyp. Das dient der Auslieferung der Seite, der Abwehr von Angriffen und der Fehlerbehebung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Protokolle werden nur wenige Tage aufbewahrt. Cloudflare kann Daten in die USA übermitteln; das geschieht auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln. Zur Absicherung kann Cloudflare ein technisch notwendiges Sicherheits-Cookie (z. B. „__cf_bm“) setzen.</p>
 <h2>4. Speicherung im Browser (Cookies und Local Storage)</h2>
 <p>Die öffentliche Website setzt keine Cookies. Wenn Sie die Sprache oder den Hell- bzw. Dunkelmodus selbst umschalten, speichert Ihr Browser diese Auswahl im Local Storage, damit sie beim nächsten Besuch erhalten bleibt:</p>
 <ul><li><code>altstadt-speyer-lang</code>: gewählte Sprache</li><li><code>altstadt-theme</code>: gewählte Darstellung (hell oder dunkel)</li></ul>
-<p>Diese Speicherung ist für den von Ihnen ausdrücklich gewünschten Komfort erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG) und enthält keine personenbezogenen Daten. Sie können sie jederzeit in Ihrem Browser löschen. Nur für den Vermieter gibt es im Verwaltungsbereich ein Anmelde-Cookie.</p>''']
+<p>Diese Speicherung ist für den von Ihnen ausdrücklich gewünschten Komfort erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG) und enthält keine personenbezogenen Daten. Sie können sie jederzeit in Ihrem Browser löschen.</p>''']
     n = 5
     if sv["smoobu"]:
         s.append(f'''<h2>{n}. Buchung über Smoobu</h2>
 <p>Verfügbarkeit und Buchung werden über das Buchungssystem von Smoobu abgewickelt. Das Buchungssystem wird <strong>erst nach Ihrem Klick</strong> auf „Buchungssystem laden“ von den Servern von Smoobu geladen (Einbindung von login.smoobu.com). Ab diesem Zeitpunkt erhält Smoobu Ihre IP-Adresse und technische Daten Ihres Browsers; bei der Buchung verarbeitet Smoobu die von Ihnen eingegebenen Daten (Name, Kontaktdaten, Reisezeitraum, Zahlungsangaben über den eingebundenen Zahlungsanbieter). Rechtsgrundlage ist Ihre Anfrage zur Vertragsanbahnung bzw. Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO); das Laden des Systems beruht auf Ihrem Klick. Wir erhalten die Buchungsdaten, um die Buchung durchzuführen; gesetzliche Aufbewahrungsfristen (§ 257 HGB, § 147 AO) betragen bis zu zehn Jahre. Weitere Informationen finden Sie in den Datenschutzhinweisen von Smoobu auf smoobu.com.</p>''')
         n += 1
-    else:
+    elif FORM:
         s.append(f'''<h2>{n}. Buchungsanfrage</h2>
 <p>Wenn Sie über das Formular eine Buchung anfragen, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer (freiwillig), das gewählte Apartment, den Reisezeitraum, die Zahl der Gäste, Ihre Nachricht (freiwillig) und die Sprache, in der Sie die Seite nutzen. Wir verwenden die Daten, um Ihre Anfrage zu prüfen, zu bestätigen und den Vertrag abzuwickeln (Art. 6 Abs. 1 lit. b DSGVO). Ohne Name, E-Mail-Adresse und Reisezeitraum können wir die Anfrage nicht bearbeiten. Die Daten werden in einer Datenbank bei Cloudflare gespeichert.</p>
 <p><strong>Speicherdauer:</strong> Abgelehnte oder verfallene Anfragen löschen wir automatisch nach {months} Monaten. Bestätigte und bezahlte Buchungen bewahren wir wegen gesetzlicher Aufbewahrungspflichten auf (§ 257 HGB, § 147 AO; bis zu zehn Jahre; Art. 6 Abs. 1 lit. c DSGVO) und löschen sie danach. Wenn Sie uns per E-Mail schreiben, verarbeiten wir Ihre Angaben zur Bearbeitung Ihres Anliegens und löschen sie, sobald der Zweck entfallen ist und keine Aufbewahrungspflicht besteht.</p>''')
@@ -160,19 +161,19 @@ def datenschutz_en():
 <h2>1. Controller</h2>
 <p>{address()}<br>Phone: {val("phone")}<br>Email: {mail()}</p>
 <h2>2. Overview</h2>
-<p>We process personal data only as far as necessary to run this website and handle your booking. We do <strong>not use tracking, analytics or advertising services</strong>, so this website does not ask for cookie consent. Fonts, photos and the review award images are served from our own server; no connection to third parties is made for them.</p>
+<p>We process personal data only as far as necessary to run this website and answer your enquiries. We do <strong>not use tracking, analytics or advertising services</strong>, so this website does not ask for cookie consent. Fonts, photos and the review award images are served from our own server; no connection to third parties is made for them.</p>
 <h2>3. Hosting and server logs</h2>
 <p>The website is delivered through Cloudflare’s infrastructure (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). When you open the site, technically necessary data is processed briefly, in particular your IP address, date and time, the page requested, and browser and device type. This serves to deliver the site, defend against attacks and fix errors (Art. 6(1)(f) GDPR). Logs are kept for a few days only. Cloudflare may transfer data to the USA on the basis of the EU-US Data Privacy Framework or standard contractual clauses. For security, Cloudflare may set a technically necessary security cookie (e.g. “__cf_bm”).</p>
 <h2>4. Storage in your browser (cookies and local storage)</h2>
 <p>The public website sets no cookies. If you switch the language or the light/dark mode yourself, your browser remembers your choice in local storage so it is kept on your next visit:</p>
 <ul><li><code>altstadt-speyer-lang</code>: chosen language</li><li><code>altstadt-theme</code>: chosen appearance (light or dark)</li></ul>
-<p>This storage is necessary for the convenience you explicitly requested (Section 25(2) no. 2 TDDDG) and contains no personal data. You can delete it in your browser at any time. A login cookie exists only for the landlord in the administration area.</p>''']
+<p>This storage is necessary for the convenience you explicitly requested (Section 25(2) no. 2 TDDDG) and contains no personal data. You can delete it in your browser at any time.</p>''']
     n = 5
     if sv["smoobu"]:
         s.append(f'''<h2>{n}. Booking through Smoobu</h2>
 <p>Availability and booking are handled by Smoobu’s booking system. The booking system is loaded from Smoobu’s servers <strong>only after you click</strong> “Load booking system” (login.smoobu.com). From then on Smoobu receives your IP address and technical browser data; when you book, Smoobu processes the data you enter (name, contact details, travel dates, payment details via the integrated payment provider). The legal basis is your request for a contract or its performance (Art. 6(1)(b) GDPR); loading the system is based on your click. We receive the booking data to carry out the booking; statutory retention periods (Sections 257 HGB, 147 AO) are up to ten years. More information is in Smoobu’s privacy notice on smoobu.com.</p>''')
         n += 1
-    else:
+    elif FORM:
         s.append(f'''<h2>{n}. Booking request</h2>
 <p>When you send a booking request through the form, we process your name, email address, phone number (optional), the chosen apartment, travel dates, number of guests, your message (optional) and the language in which you use the site. We use this data to review and confirm your request and to handle the contract (Art. 6(1)(b) GDPR). Without name, email address and travel dates we cannot process the request. The data is stored in a database at Cloudflare.</p>
 <p><strong>Retention:</strong> Rejected or expired requests are deleted automatically after {months} months. Confirmed and paid bookings are kept because of statutory retention duties (Sections 257 HGB, 147 AO; up to ten years; Art. 6(1)(c) GDPR) and deleted afterwards. If you write to us by email we process your details to handle your enquiry and delete them once the purpose has ceased and no retention duty applies.</p>''')

@@ -16,7 +16,7 @@
     "stripe": false,
     "resend": false,
     "turnstile": false,
-    "smoobu": true
+    "smoobu": false
   },
   "retention_months_requests": 12,
   "stand": "November 2026"
