@@ -87,7 +87,8 @@ window.I18N = {
     "alt.st3": "Schlüsselsafe neben der Haustür",
     "alt.st4": "Willkommen im Apartment: Schlüssel und Wegbeschreibung von der Garage",
     "bk.text": "Freie Termine, aktuelle Preise und die Buchung beider Apartments finden Sie auf Booking.com.",
-    "bk.note": "Dort wählen Sie Apartment und Zeitraum und bezahlen sicher über Booking.com."
+    "bk.note": "Dort wählen Sie Apartment und Zeitraum und bezahlen sicher über Booking.com.",
+    "bk.tel": "Oder buchen Sie telefonisch:"
   },
 
   en: {
@@ -177,7 +178,8 @@ window.I18N = {
     "alt.st3": "Key safe next to the front door",
     "alt.st4": "Welcome to the apartment: key and directions from the garage",
     "bk.text": "Available dates, current prices and booking for both apartments are on Booking.com.",
-    "bk.note": "There you choose your apartment and dates and pay securely through Booking.com."
+    "bk.note": "There you choose your apartment and dates and pay securely through Booking.com.",
+    "bk.tel": "Or book by phone:"
   },
 
   fr: {
@@ -267,7 +269,8 @@ window.I18N = {
     "alt.st3": "Boîte à clés à côté de la porte",
     "alt.st4": "Bienvenue dans l’appartement : clé et itinéraire depuis le garage",
     "bk.text": "Les disponibilités, les tarifs actuels et la réservation des deux appartements se trouvent sur Booking.com.",
-    "bk.note": "Vous y choisissez l’appartement et les dates et payez en toute sécurité via Booking.com."
+    "bk.note": "Vous y choisissez l’appartement et les dates et payez en toute sécurité via Booking.com.",
+    "bk.tel": "Ou réservez par téléphone :"
   },
 
   it: {
@@ -357,6 +360,7 @@ window.I18N = {
     "alt.st3": "Cassetta di sicurezza per le chiavi accanto alla porta",
     "alt.st4": "Benvenuti nell’appartamento: chiave e indicazioni dal garage",
     "bk.text": "Date disponibili, prezzi aggiornati e prenotazione di entrambi gli appartamenti sono su Booking.com.",
-    "bk.note": "Lì scegli appartamento e date e paghi in sicurezza tramite Booking.com."
+    "bk.note": "Lì scegli appartamento e date e paghi in sicurezza tramite Booking.com.",
+    "bk.tel": "Oppure prenota per telefono:"
   }
 };

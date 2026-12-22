@@ -245,6 +245,8 @@ address { font-style: normal; }
 .book__box { text-align: center; }
 .book__text { max-width: 52ch; margin: 28px auto 32px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; }
 .book .btn { padding: 17px 36px; }
+.book__tel { text-align: center; margin-top: 18px; font-size: clamp(17px, 1.4vw, 19px); }
+.book__tel a { font-weight: 600; white-space: nowrap; }
 .book__alt { text-align: center; margin-top: 28px; font-size: 15px; }
 
 
